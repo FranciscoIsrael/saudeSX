@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cruzadinha - Educação Sexual</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #000000;
+      --cell-bg: #e6f0ff;
+      --highlight: #004080;
+    }
+
+    body.dark {
+      --bg: #001f33;
+      --fg: #ffffff;
+      --cell-bg: #003355;
+      --highlight: #3399ff;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: sans-serif;
+      margin-top: 80px;
+    }
+
+    .navbar {
+      background-color: #0E2D45;
+    }
+
+    .navbar-brand,
+    .navbar-toggler-icon {
+      color: white;
+    }
+
+    .offcanvas {
+      background-color: #0E2D45;
+      color: white;
+    }
+
+    .offcanvas a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: var(--highlight);
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    table {
+      margin: 0 auto;
+      border-collapse: collapse;
+    }
+
+    td {
+      width: 35px;
+      height: 35px;
+      border: 1px solid var(--fg);
+      background-color: var(--cell-bg);
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      text-transform: uppercase;
+      text-align: center;
+      background: transparent;
+      font-size: 18px;
+      color: var(--fg);
+    }
+
+    .correct { background-color: #c0f5c0 !important; }
+    .incorrect { background-color: #f5c0c0 !important; }
+
+    .btn {
+      margin: 10px 5px;
+      padding: 10px 20px;
+      background-color: var(--highlight);
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .dicas, #explicacao {
+      max-width: 600px;
+      margin: 20px auto;
+      text-align: left;
+    }
+
+    .dica { margin-bottom: 5px; }
+    #pontuacao, #cronometro, #explicacao { font-weight: bold; margin-top: 10px; text-align: center; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar com botão de menu -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container-fluid">
+    <button class="navbar-toggler text-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <a class="navbar-brand text-white ms-3" href="#">Educação Sexual</a>
+  </div>
+</nav>
+
+<!-- Offcanvas menu lateral -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasMenu">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Menu</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <a href="index.html">Início</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="referencias.html">Referências</a>
+    <a href="acrostico.html">Acróstico</a>
+    <a href="cruzada.html">Cruzada</a>
+    <a href="caca_palavras.html">Caça-Palavras</a>
+    <a href="grafico.html">Gráficos</a>
+  </div>
+</div>
+
+<h2>Cruzadinha: Educação Sexual</h2>
+<div id="cronometro">⏱️ Tempo: 00:00</div>
+<table id="cruzadinha"></table>
+
+<div class="dicas">
+  <strong>DICAS:</strong>
+  <div class="dica">1. Diferenças entre as pessoas (horizontal)</div>
+  <div class="dica">2. Estrutura física que deve ser respeitada (horizontal)</div>
+  <div class="dica">3. Valor essencial nas relações humanas (horizontal)</div>
+  <div class="dica">4. Conversa aberta sobre sexualidade (vertical)</div>
+  <div class="dica">5. Ato íntimo baseado no respeito (vertical)</div>
+  <div class="dica">6. Doenças evitáveis com preservativo (vertical)</div>
+  <div class="dica">7. Fase com mudanças físicas e emocionais (vertical)</div>
+  <div class="dica">8. Ato de concordar livremente com algo (horizontal)</div>
+  <div class="dica">9. Ato de evitar doenças e gravidez (horizontal)</div>
+  <div class="dica">10. Entender o próprio corpo e emoções (horizontal)</div>
+</div>
+
+<div class="text-center">
+  <button class="btn" onclick="verificar()">Verificar</button>
+  <button class="btn" onclick="reiniciar()">Reiniciar</button>
+  <button class="btn" onclick="alternarModoEscuro()">Modo Escuro/Claro</button>
+</div>
+
+<div id="pontuacao"></div>
+<div id="explicacao"></div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Script do jogo -->
+<script>
+
+  const palavras = [
+    { palavra: "DIVERSIDADE", dica: "Diferenças entre as pessoas", linha: 0, coluna: 0, direcao: "H" },
+    { palavra: "CORPO", dica: "Estrutura física que deve ser respeitada", linha: 2, coluna: 0, direcao: "H" },
+    { palavra: "RESPEITO", dica: "Valor essencial nas relações humanas", linha: 4, coluna: 0, direcao: "H" },
+    { palavra: "DIALOGO", dica: "Conversa aberta sobre sexualidade", linha: 1, coluna: 2, direcao: "V" },
+    { palavra: "SEXO", dica: "Ato íntimo baseado no respeito", linha: 0, coluna: 4, direcao: "V" },
+    { palavra: "ISTS", dica: "Doenças evitáveis com preservativo", linha: 0, coluna: 6, direcao: "V" },
+    { palavra: "PUBERDADE", dica: "Fase com mudanças físicas e emocionais", linha: 0, coluna: 8, direcao: "V" },
+    { palavra: "CONSENTIMENTO", dica: "Ato de concordar livremente com algo", linha: 6, coluna: 0, direcao: "H" },
+    { palavra: "PREVENCAO", dica: "Ato de evitar doenças e gravidez", linha: 8, coluna: 2, direcao: "H" },
+    { palavra: "AUTOCONHECIMENTO", dica: "Entender o próprio corpo e emoções", linha: 10, coluna: 0, direcao: "H" }
+  ];
+
+  const linhas = 12;
+  const colunas = 15;
+  let segundos = 0;
+  let cronometroAtivo = true;
+  let modoDesafio = true;
+  let tempoLimite = 180;
+
+  function atualizarCronometro() {
+    if (!cronometroAtivo) return;
+    segundos++;
+    const min = String(Math.floor(segundos / 60)).padStart(2, '0');
+    const seg = String(segundos % 60).padStart(2, '0');
+    document.getElementById("cronometro").textContent = `⏱️ Tempo: ${min}:${seg}`;
+    if (modoDesafio && segundos >= tempoLimite) {
+      alert("Tempo esgotado!");
+      verificar();
+      return;
+    }
+    setTimeout(atualizarCronometro, 1000);
+  }
+
+  function montarGrade() {
+    const tabela = document.getElementById("cruzadinha");
+    tabela.innerHTML = "";
+    for (let i = 0; i < linhas; i++) {
+      const tr = document.createElement("tr");
+      for (let j = 0; j < colunas; j++) {
+        const td = document.createElement("td");
+        if (temLetra(i, j)) {
+          const input = document.createElement("input");
+          input.maxLength = 1;
+          input.addEventListener('click', () => mostrarDica(i, j));
+          td.appendChild(input);
+        } else {
+          td.style.border = "none";
+          td.style.background = "transparent";
+          td.style.width = "0";
+        }
+        tr.appendChild(td);
+      }
+      tabela.appendChild(tr);
+    }
+  }
+
+  function temLetra(l, c) {
+    return palavras.some(p => {
+      for (let i = 0; i < p.palavra.length; i++) {
+        const li = p.direcao === "H" ? p.linha : p.linha + i;
+        const co = p.direcao === "H" ? p.coluna + i : p.coluna;
+        if (li === l && co === c) return true;
+      }
+      return false;
+    });
+  }
+
+  function mostrarDica(linha, coluna) {
+    const palavra = palavras.find(p => {
+      for (let i = 0; i < p.palavra.length; i++) {
+        const li = p.direcao === "H" ? p.linha : p.linha + i;
+        const co = p.direcao === "H" ? p.coluna + i : p.coluna;
+        if (li === linha && co === coluna) return true;
+      }
+      return false;
+    });
+    if (palavra) {
+      document.getElementById("explicacao").textContent = `Dica: ${palavra.dica}`;
+    }
+  }
+
+  function verificar() {
+    const tabela = document.getElementById("cruzadinha");
+    const linhasDOM = tabela.querySelectorAll("tr");
+    let corretas = 0;
+    let total = 0;
+    palavras.forEach(p => {
+      let explicacaoMostrada = false;
+      for (let i = 0; i < p.palavra.length; i++) {
+        const li = p.direcao === "H" ? p.linha : p.linha + i;
+        const co = p.direcao === "H" ? p.coluna + i : p.coluna;
+        const input = linhasDOM[li].children[co].querySelector("input");
+        const letra = input.value.toUpperCase();
+        total++;
+        if (letra === p.palavra[i]) {
+          input.classList.add("correct");
+          input.classList.remove("incorrect");
+          corretas++;
+        } else {
+          input.classList.add("incorrect");
+          input.classList.remove("correct");
+          if (!explicacaoMostrada) {
+            document.getElementById("explicacao").textContent = `Estudo: ${p.palavra} - ${p.dica}`;
+            explicacaoMostrada = true;
+          }
+        }
+      }
+    });
+    cronometroAtivo = false;
+    const pontos = modoDesafio ? corretas * 2 : corretas;
+    document.getElementById("pontuacao").textContent = `✅ Você acertou ${corretas} de ${total} letras. Pontuação: ${pontos}`;
+  }
+
+  function reiniciar() {
+    segundos = 0;
+    cronometroAtivo = true;
+    document.getElementById("pontuacao").textContent = "";
+    document.getElementById("explicacao").textContent = "";
+    montarGrade();
+  }
+
+  function alternarModoEscuro() {
+    document.body.classList.toggle("dark");
+  }
+
+  montarGrade();
+  atualizarCronometro();
+</script>
+
+</body>
+</html>

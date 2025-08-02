@@ -1,0 +1,37 @@
+/* Navbar personalizada */
+.custom-navbar {
+  background-color: #0E2D45 !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Offcanvas lateral estilizado */
+.offcanvas-start {
+  background-color: #0E2D45;
+}
+
+/* Links do menu lateral */
+.offcanvas-body .nav-link {
+  font-weight: 500;
+  padding: 10px 0;
+}
+
+.offcanvas-body .nav-link:hover {
+  background-color: #ffffff20;
+  border-radius: 4px;
+}
+
+/* Offcanvas título */
+.offcanvas-title {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* Botão de fechar do offcanvas (X) */
+.btn-close-white {
+  filter: invert(1);
+}
+
+/* Garante que o botão do menu apareça mesmo em telas grandes */
+.navbar-toggler {
+  display: block !important;
+}

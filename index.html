@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Educação Sexual</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+  <style>
+    body {
+      padding-top: 70px; /* espaço para navbar fixa */
+      background-color: #f8f9fa;
+      font-family: Arial, sans-serif;
+    }
+    .offcanvas {
+      background-color: #0E2D45;
+    }
+    .offcanvas .nav-link {
+      color: #fff;
+      font-weight: bold;
+    }
+    .offcanvas .nav-link:hover {
+      color: #ccc;
+    }
+    .navbar-brand {
+      font-weight: bold;
+    }
+    .content {
+      padding: 2rem;
+    }
+    .section-title {
+      color: #0E2D45;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar fixa no topo -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <div class="container-fluid">
+      <button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu" aria-controls="offcanvasMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <span class="navbar-brand ms-3">Educação Sexual</span>
+    </div>
+  </nav>
+
+  <!-- Menu lateral (offcanvas) -->
+  <div class="offcanvas offcanvas-start text-white" tabindex="-1" id="offcanvasMenu">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title text-white">Menu</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="nav flex-column">
+        <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+        <li class="nav-item"><a class="nav-link" href="quiz.html">Quiz</a></li>
+        <li class="nav-item"><a class="nav-link" href="referencias.html">Referências</a></li>
+        <li class="nav-item"><a class="nav-link" href="cruzada.html">Cruzada</a></li>
+        <li class="nav-item"><a class="nav-link" href="acrostico.html">Acróstico</a></li>
+        <li class="nav-item"><a class="nav-link" href="grafico.html">Gráfico</a></li>
+        <li class="nav-item"><a class="nav-link" href="caca_palavras.html">Caça-Palavras</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Conteúdo principal -->
+  <div class="container content">
+    <h1 class="text-center section-title mb-4">Educação Sexual: Informação e Respeito</h1>
+    <!--Carrossel-->
+    <div id="carouselEducacaoSexual" class="carousel slide mb-5 shadow rounded" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="https://media.giphy.com/media/3o72F6qXGeyKdaW0OQ/giphy.gif" class="d-block w-100 rounded" alt="Educação Sexual 1">
+      <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+        <h5>Conhecimento é Proteção</h5>
+        <p>A informação correta é a melhor forma de prevenção e liberdade.</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://files.passeidireto.com/704f8d5e-f5a3-40d3-b1ac-8f4570c25401/bg1.png" class="d-block w-100 rounded" alt="Educação Sexual 2">
+      <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+        <h5>Diálogo sem Tabu</h5>
+        <p>Falar abertamente sobre sexualidade é sinal de maturidade e respeito.</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://agoravocesabe.com/wp-content/uploads/2024/05/atividade-semaforo-do-toque-educacao-infantil.jpg" class="d-block w-100 rounded" alt="Educação Sexual 3">
+      <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+        <h5>Autonomia e Responsabilidade</h5>
+        <p>Entender seu corpo e seus direitos faz parte de uma vida saudável.</p>
+      </div>
+    </div>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselEducacaoSexual" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Anterior</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselEducacaoSexual" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Próximo</span>
+  </button>
+</div>
+     <!--Carrossel-->
+    <p class="lead text-center">
+      A educação sexual é uma ferramenta fundamental para o autoconhecimento, prevenção, respeito às diferenças e construção de uma sociedade mais saudável.
+    </p>
+
+    <div class="row text-center mt-5">
+      <div class="col-md-4 mb-4">
+        <img src="https://img.freepik.com/vetores-gratis/conceito-de-sexo-seguro-com-personagens_23-2148533359.jpg" class="img-fluid rounded shadow" alt="Ilustração 1">
+        <h5 class="mt-2">Diálogo Aberto</h5>
+        <p>Falar sobre sexualidade é essencial para quebrar tabus e promover o respeito.</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <img src="https://img.freepik.com/vetores-gratis/sexo-seguro-conceito-com-preservativo-e-pessoas_23-2148533311.jpg" class="img-fluid rounded shadow" alt="Ilustração 2">
+        <h5 class="mt-2">Prevenção</h5>
+        <p>Conhecimento sobre métodos contraceptivos e ISTs protege sua saúde e a do outro.</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <img src="https://img.freepik.com/vetores-gratis/sexo-seguro-conceito-com-casal-e-metodos-anticoncepcionais_23-2148533354.jpg" class="img-fluid rounded shadow" alt="Ilustração 3">
+        <h5 class="mt-2">Autoconhecimento</h5>
+        <p>Entender seu corpo e suas emoções é parte do desenvolvimento saudável.</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+/* Reset básico */
+body {
+  background-color: #f8f9fa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding-top: 70px; /* compensar navbar fixa */
+}
+
+/* Navbar principal */
+.navbar {
+  background-color: #0E2D45 !important;
+  border-bottom: 2px solid #000;
+  z-index: 1030;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  color: #fff !important;
+}
+
+/* Menu lateral (offcanvas) */
+.offcanvas-start {
+  background-color: #0E2D45 !important;
+  width: 250px;
+}
+
+.offcanvas .nav-link {
+  color: white;
+  padding: 10px;
+  transition: background 0.2s;
+}
+
+.offcanvas .nav-link:hover,
+.offcanvas .nav-link.active {
+  background-color: #ffffff22;
+  font-weight: bold;
+}
+
+/* Títulos principais */
+h1, h2 {
+  color: #0E2D45;
+}
+
+/* Cards e containers */
+.card {
+  border: none;
+  border-radius: 8px;
+}
+
+.card-body {
+  font-size: 1.1rem;
+}
+
+/* Formulários */
+form .form-label {
+  font-weight: 500;
+  color: #0E2D45;
+}
+
+form .form-control {
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+}
+
+form .btn {
+  background-color: #0E2D45;
+  border-color: #0E2D45;
+}
+
+form .btn:hover {
+  background-color: #063454;
+  border-color: #063454;
+}
+
+/* Lista de ranking */
+#ranking {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+#ranking .list-group-item {
+  border: none;
+  border-bottom: 1px solid #ddd;
+  padding: 15px;
+  background-color: #ffffff;
+}
+
+/* Responsivo extra para tela grande */
+@media (min-width: 1200px) {
+  .offcanvas-start {
+    width: 280px;
+  }
+}
+
+/* Rodapé opcional (caso use) */
+footer {
+  background-color: #0E2D45;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 30px;
+}
